@@ -4,7 +4,7 @@
 		<hr class="w-full h-px bg-gray-200 border-0 dark:bg-gray-700" />
 	</div>
 
-	<a href="/models/potts_homo">
+	<a href="/models/potts_homogenous">
 		<div
 			class="space-y-8 animate-pulse p-2 md:space-y-0 md:space-x-8 rtl:space-x-reverse md:flex md:items-center border-white border-6 hover:border-blue-200 hover-border-6"
 		>

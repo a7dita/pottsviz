@@ -88,7 +88,11 @@ try {
   assert.match(html, /S = 7 · w = 0\.6 · τ₂ = 200/);
   assert.match(html, /0\.5/);
   assert.doesNotMatch(html, /Choose a frontal adaptation time|Frontal · slow|Posterior · fast/);
-  for (const [model, expectedCount] of [['homo', 1], ['hybrid', 2], ['topology', 2]]) {
+  const legacyModel = await fetch(`${base}/models/potts_homo?ref=thesis`, { redirect: 'manual' });
+  assert.equal(legacyModel.status, 308);
+  assert.equal(legacyModel.headers.get('location'), '/models/potts_homogenous?ref=thesis');
+
+  for (const [model, expectedCount] of [['homogenous', 1], ['hybrid', 2], ['topology', 2]]) {
     const page = await (await fetch(`${base}/models/potts_${model}`)).text();
     const sliders = [...page.matchAll(/<input\b[^>]*>/g)].map(match => match[0])
       .filter(input => /aria-label="[^"]*[Ss]elf reinforcement"/.test(input));
